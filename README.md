@@ -36,7 +36,7 @@
 
 - 已按 `DESIGN.md` 完成实现（2026-12-18）：
   - 模组代码：`mod/`（经符号链接 `~/.config/herdr-app/mods/link-opener` 接入）
-  - 初始配置：`~/.config/herdr-app/link-opener.json`
+  - 初始配置：`~/.config/herdr-app/link-opener.json`（PDF → Skim；图片 → Preview；md → MarkText；html → Google Chrome；LaTeX / bib / txt / 代码与配置 → Visual Studio Code）
   - layout：`agent-groups-v3.json` 根部已加入 `"link_handlers": ["link-opener"]`
   - 校验：`herdr-app check` 通过；node 离线测试 23 项通过
 - 待用户验收：在 Herdr 窗口里真实 Cmd+点击验证普通 PDF → Skim、图片 → Preview、未配置类型走系统默认、失败回退提示。

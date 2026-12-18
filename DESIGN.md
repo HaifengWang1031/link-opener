@@ -24,7 +24,7 @@
 | 模组命名与接入 | 模组名 `link-opener`，运行文件放仓库 `mod/` 子目录，`~/.config/herdr-app/mods/link-opener` 用符号链接指向它（若实测 Herdr 不跟随符号链接，退化为复制脚本）。 |
 | Herdr 声明 | `mod.json` 用 `link_handlers: [{"kind": "file", "pattern": "."}]` 接收所有文件链接，不声明 URL；是否处理完全由配置决定，新增文件类型不改代码。 |
 | 生效范围 | 仅 `agent-groups-v3.json` 根部 `link_handlers` 加入 `"link-opener"`，其它 layout 不动。 |
-| 初始规则 | 只放「PDF → Skim」和「常见图片格式 → Preview」；「偏正文 PDF → Preview」暂不放入，写法示例见 3.4。 |
+| 初始规则 | PDF → Skim；常见图片 → Preview；Markdown → MarkText；HTML → Google Chrome；LaTeX / bib / txt / log / 代码与配置 → Visual Studio Code（2026-12-18 按用户偏好调整）；「偏正文 PDF → Preview」暂不放入，写法示例见 3.4。 |
 | 版本管理 | 实现时 `git init`，`.gitignore` 忽略 Herdr 自动生成到 `mod/` 的类型/配置文件与 `.DS_Store`，完成后做首次提交。 |
 
 ## 3. 配置规范
@@ -50,13 +50,16 @@
 ```json
 {
   "rules": [
-    {"ext": ["pdf"], "app": "Skim", "note": "普通 PDF 用 Skim"},
-    {"ext": ["png", "jpg", "jpeg", "gif", "webp", "heic", "tif", "tiff"], "app": "Preview", "note": "常见图片用 Preview"}
+    {"ext": ["pdf"], "app": "Skim", "note": "PDF 用 Skim"},
+    {"ext": ["png", "jpg", "jpeg", "gif", "webp", "heic", "tif", "tiff", "bmp"], "app": "Preview", "note": "图片用预览"},
+    {"ext": ["md", "markdown"], "app": "MarkText", "note": "Markdown"},
+    {"ext": ["html", "htm"], "app": "Google Chrome", "note": "网页"},
+    {"ext": ["tex", "latex", "sty", "cls", "bib", "txt", "log", "json", "yml", "yaml", "toml", "ini", "py", "c", "h", "cpp", "hpp", "js", "ts", "sh", "zsh"], "app": "Visual Studio Code", "note": "LaTeX / 参考文献 / 纯文本 / 代码与配置"}
   ]
 }
 ```
 
-未写规则的类型（如 `md`、`tex`、`html`、`txt`）不配置：未命中时返回 `"pass"`，行为与系统默认一致，避免重复维护默认映射。
+其余未列出的类型不配置：未命中时返回 `"pass"`，行为与系统默认一致。
 
 ### 3.3 校验规则
 
