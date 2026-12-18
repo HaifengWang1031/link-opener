@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {"ext": ["pdf"], "app": "Skim", "note": "PDF 用 Skim"},
+    {"ext": ["png", "jpg", "jpeg", "gif", "webp", "heic", "tif", "tiff", "bmp"], "app": "Preview", "note": "图片用预览"},
+    {"ext": ["md", "markdown"], "app": "MarkText", "note": "Markdown"},
+    {"ext": ["html", "htm"], "app": "Google Chrome", "note": "网页"},
+    {"ext": ["tex", "latex", "sty", "cls", "bib", "txt", "log", "json", "yml", "yaml", "toml", "ini", "py", "c", "h", "cpp", "hpp", "js", "ts", "sh", "zsh"], "app": "Visual Studio Code", "note": "LaTeX / 参考文献 / 纯文本 / 代码与配置"}
+  ]
+}

@@ -4,6 +4,37 @@
 
 做一个只作用于 Herdr 终端的链接处理模组：用户按「文件类型 / 路径规则 → 应用」自由配置，Cmd/Ctrl+点击文件链接时用指定应用打开；未命中规则时回退到系统默认应用，不修改 macOS 全局默认设置。
 
+## 安装与使用
+
+1. 把模组目录链接到 Herdr：
+
+   ```sh
+   ln -s "$(pwd)/mod" ~/.config/herdr-app/mods/link-opener
+   ```
+
+2. 准备配置文件（可自行修改规则）：
+
+   ```sh
+   cp config.example.json ~/.config/herdr-app/link-opener.json
+   ```
+
+3. 在个人 layout 根部的 `link_handlers` 中加入 `"link-opener"`，例如 `~/.config/herdr-app/layouts/agent-groups-v3.json`：
+
+   ```json
+   {
+     "link_handlers": ["link-opener"]
+   }
+   ```
+
+4. 校验模组并测试：
+
+   ```sh
+   herdr-app check ~/.config/herdr-app/mods/link-opener
+   node --test tests/*.test.mjs
+   ```
+
+配置文件 `~/.config/herdr-app/link-opener.json` 每次点击时读取，改完保存即生效；字段与示例见 [`DESIGN.md`](DESIGN.md)。
+
 ## 初始想法
 
 - 仅作用于 Herdr 终端里的 Cmd/Ctrl+点击：比如 PDF → Skim，Finder 等其它地方仍保持系统默认的 PDFgear。

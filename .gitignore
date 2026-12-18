@@ -1,4 +1,5 @@
 .DS_Store
+dist/
 mod/jsconfig.json
 mod/gpui-kit.d.ts
 mod/gpui-base.d.ts
